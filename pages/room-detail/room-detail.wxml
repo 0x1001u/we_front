@@ -1,0 +1,176 @@
+<!--pages/room-detail/room-detail.wxml-->
+<view class="container">
+  
+  <!-- 包间图片轮播 -->
+  <view class="image-section">
+    <swiper 
+      class="image-swiper" 
+      indicator-dots="true"
+      indicator-color="rgba(255, 255, 255, 0.5)"
+      indicator-active-color="#5AAB6E"
+      bindchange="onImageChange"
+    >
+      <swiper-item 
+        wx:for="{{roomInfo.images}}" 
+        wx:key="index"
+        data-index="{{index}}"
+        bindtap="previewImage"
+      >
+        <image 
+          class="room-image" 
+          src="{{item}}" 
+          mode="aspectFill"
+          lazy-load="true"
+        />
+      </swiper-item>
+    </swiper>
+    
+    <!-- 图片指示器 -->
+    <view class="image-indicator">
+      <text class="indicator-text">{{currentImageIndex + 1}}/{{roomInfo.images.length}}</text>
+    </view>
+  </view>
+
+  <!-- 包间基本信息 -->
+  <view class="room-info-section">
+    <view class="room-header">
+      <view class="room-title">
+        <text class="room-name">{{roomInfo.name}}</text>
+        <text class="room-capacity">{{roomInfo.capacity}}</text>
+      </view>
+      
+      <view class="room-price">
+        <text class="price-symbol">¥</text>
+        <text class="price-amount">{{roomInfo.currentPrice}}</text>
+        <text class="price-unit">/{{roomInfo.unit}}</text>
+        <text wx:if="{{roomInfo.discount}}" class="original-price">¥{{roomInfo.price}}</text>
+      </view>
+    </view>
+    
+    <!-- 折扣信息 -->
+    <view wx:if="{{roomInfo.discount}}" class="discount-info">
+      <text class="discount-tag">优惠价</text>
+      <text class="discount-desc">限时特惠活动</text>
+    </view>
+    
+    <!-- 包间特色 -->
+    <view class="room-features">
+      <text class="features-title">包间特色</text>
+      <view class="features-list">
+        <text 
+          class="feature-tag" 
+          wx:for="{{roomInfo.features}}" 
+          wx:key="index"
+        >
+          {{item}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 包间设施 -->
+  <view class="facilities-section">
+    <view class="section-title">
+      <text class="title-text">包间设施</text>
+    </view>
+    
+    <view class="facilities-grid">
+      <view 
+        class="facility-item"
+        wx:for="{{roomInfo.facilities}}" 
+        wx:key="name"
+      >
+        <text class="facility-icon">{{item.icon}}</text>
+        <text class="facility-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 包间描述 -->
+  <view class="description-section">
+    <view class="section-title">
+      <text class="title-text">包间介绍</text>
+    </view>
+    <text class="description-text">{{roomInfo.description}}</text>
+  </view>
+
+  <!-- 用户评价 -->
+  <view class="reviews-section">
+    <view class="section-header">
+      <text class="section-title">用户评价</text>
+      <view class="rating-summary">
+        <text class="rating-score">{{roomInfo.rating}}</text>
+        <view class="rating-stars">
+          <text class="stars">★★★★★</text>
+        </view>
+        <text class="rating-count">({{roomInfo.reviewCount}}条评价)</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预订须知 -->
+  <view wx:if="{{roomInfo.bookingRules && roomInfo.bookingRules.length > 0}}" class="booking-rules-section">
+    <view class="section-title">
+      <text class="title-text">预订须知</text>
+    </view>
+    
+    <view class="rules-list">
+      <view 
+        class="rule-item"
+        wx:for="{{roomInfo.bookingRules}}" 
+        wx:key="index"
+      >
+        <text class="rule-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 店面信息 -->
+  <view wx:if="{{storeInfo.name}}" class="store-info-section">
+    <view class="section-title">
+      <text class="title-text">店面信息</text>
+    </view>
+    
+    <view class="store-info">
+      <text class="store-name">{{storeInfo.name}}</text>
+      <text class="store-address">{{storeInfo.address}}</text>
+      <text class="store-hours">营业时间：{{storeInfo.businessHours}}</text>
+    </view>
+    
+    <view class="store-actions">
+      <button class="store-action-btn" bindtap="contactStore">
+        <text class="btn-text">联系店家</text>
+      </button>
+      <button class="store-action-btn" bindtap="navigateToStore">
+        <text class="btn-text">导航到店</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-actions">
+    <view class="action-left">
+      <button class="contact-btn" bindtap="contactStore">
+        <text class="btn-icon">💬</text>
+        <text class="btn-text">联系商家</text>
+      </button>
+    </view>
+    
+    <button 
+      class="book-btn {{roomInfo.available ? 'available' : 'disabled'}}"
+      bindtap="bookNow"
+      disabled="{{!roomInfo.available}}"
+    >
+      {{roomInfo.available ? '立即预订' : '暂不可用'}}
+    </button>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-overlay">
+    <view class="loading-container">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+  </view>
+  
+</view>

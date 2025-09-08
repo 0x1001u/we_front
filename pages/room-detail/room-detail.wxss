@@ -1,0 +1,463 @@
+/* pages/room-detail/room-detail.wxss */
+
+.container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 120rpx; /* 为底部操作栏留出空间 */
+}
+
+/* 图片轮播样式 */
+.image-section {
+  position: relative;
+  height: 500rpx;
+}
+
+.image-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.room-image {
+  width: 100%;
+  height: 100%;
+}
+
+.image-indicator {
+  position: absolute;
+  bottom: 20rpx;
+  right: 20rpx;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+/* 包间信息样式 */
+.room-info-section {
+  background: white;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.room-title {
+  flex: 1;
+}
+
+.room-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.room-capacity {
+  font-size: 26rpx;
+  color: #666;
+  background-color: #f8f8f8;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.room-price {
+  display: flex;
+  align-items: baseline;
+  text-align: right;
+}
+
+.price-symbol {
+  font-size: 28rpx;
+  color: #ff6b35;
+  margin-right: 4rpx;
+}
+
+.price-amount {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #ff6b35;
+}
+
+.price-unit {
+  font-size: 26rpx;
+  color: #999;
+  margin-left: 4rpx;
+}
+
+.original-price {
+  font-size: 26rpx;
+  color: #999;
+  text-decoration: line-through;
+  margin-left: 12rpx;
+}
+
+.discount-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.discount-tag {
+  background-color: #ff4757;
+  color: white;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: bold;
+  margin-right: 12rpx;
+}
+
+.discount-desc {
+  font-size: 24rpx;
+  color: #ff6b35;
+}
+
+.room-features {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.features-title {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.features-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.feature-tag {
+  background-color: #f0f8f0;
+  color: #5AAB6E;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+/* 设施样式 */
+.facilities-section {
+  background: white;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  margin-bottom: 24rpx;
+}
+
+.title-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24rpx;
+}
+
+.facility-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.facility-icon {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+.facility-name {
+  font-size: 22rpx;
+  color: #666;
+}
+
+/* 描述样式 */
+.description-section {
+  background: white;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.description-text {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 评价样式 */
+.reviews-section {
+  background: white;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.rating-score {
+  font-size: 28rpx;
+  color: #ff6b35;
+  font-weight: bold;
+}
+
+.rating-stars {
+  color: #ffd700;
+  font-size: 20rpx;
+}
+
+.rating-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.review-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.user-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.review-info {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.review-rating {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.review-stars {
+  color: #ffd700;
+  font-size: 18rpx;
+}
+
+.review-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.review-content {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+.view-more-reviews {
+  text-align: center;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.view-more-text {
+  font-size: 26rpx;
+  color: #5AAB6E;
+}
+
+/* 预订须知样式 */
+.booking-rules-section {
+  background: white;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.rule-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+.rule-item::before {
+  content: "•";
+  color: #5AAB6E;
+  font-weight: bold;
+  margin-right: 12rpx;
+  margin-top: 2rpx;
+}
+
+/* 底部操作栏样式 */
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.action-left {
+  display: flex;
+  gap: 20rpx;
+}
+
+.contact-btn,
+.collect-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 20rpx;
+  background: none;
+  border: none;
+  font-size: 20rpx;
+  color: #666;
+}
+
+.collect-btn.collected {
+  color: #ff6b35;
+}
+
+.btn-icon {
+  font-size: 32rpx;
+  margin-bottom: 4rpx;
+}
+
+.btn-text {
+  font-size: 20rpx;
+}
+
+.book-btn {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 30rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+}
+
+.book-btn.available {
+  background-color: #5AAB6E;
+  color: white;
+}
+
+.book-btn.disabled {
+  background-color: #ddd;
+  color: #999;
+}
+
+/* 加载样式 */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #f0f0f0;
+  border-top: 4rpx solid #5AAB6E;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #666;
+}

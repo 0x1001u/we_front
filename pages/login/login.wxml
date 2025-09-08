@@ -1,0 +1,29 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <view class="login-header">
+    <text class="app-title">星汇棋牌室欢迎您</text>
+
+  </view>
+
+  <view class="login-logo">
+    <image class="logo" src="/images/wechat-logo.png" mode="aspectFit"></image>
+  </view>
+
+  <view class="wechat-login">
+    <button
+      class="btn btn-primary btn-block"
+      bindtap="wechatLogin"
+      disabled="{{loading}}"
+    >
+      
+      <text>{{loading ? '登录中...' : '微信一键登录'}}</text>
+    </button>
+  </view>
+
+  <view class="login-tips">
+    <text class="tips-text">温馨提示：</text>
+    <text class="tips-item">• 首次登录将自动创建账号</text>
+    <text class="tips-item">• 需要授权微信用户信息</text>
+    <text class="tips-item">• 登录后即可使用完整功能</text>
+  </view>
+</view>

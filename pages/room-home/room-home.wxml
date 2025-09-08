@@ -1,0 +1,155 @@
+<!--pages/room-home/room-home.wxml-->
+<view class="container">
+  
+  <!-- Banner轮播图 -->
+  <view class="banner-section">
+    <swiper 
+      class="banner-swiper" 
+      indicator-dots="true"
+      autoplay="true"
+      interval="3000"
+      duration="500"
+      bindchange="onBannerChange"
+    >
+      <swiper-item 
+        wx:for="{{banners}}" 
+        wx:key="id"
+        data-index="{{index}}"
+        bindtap="onBannerTap"
+      >
+        <image 
+          class="banner-image" 
+          src="{{item.image}}" 
+          mode="aspectFill"
+          lazy-load="true"
+        />
+        <view class="banner-title">{{item.title}}</view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 店面信息 -->
+  <view class="store-section">
+    <view class="store-card">
+      <view class="store-header">
+        <image class="store-image" src="{{storeInfo.image}}" mode="aspectFill" />
+        <view class="store-info">
+          <view class="store-name">{{storeInfo.name}}</view>
+          <view class="store-rating">
+            <text class="rating-score">{{storeInfo.rating}}</text>
+            <view class="rating-stars">
+              <text class="star">★★★★★</text>
+            </view>
+            <text class="distance">{{storeInfo.distance}}</text>
+          </view>
+          <view class="store-address">{{storeInfo.address}}</view>
+          <view class="business-hours">{{storeInfo.businessHours}}</view>
+        </view>
+        <view class="store-actions">
+          <button style="width: 50px;" class="action-btn navigation-btn" bindtap="navigateToStore">
+            <text class="btn-icon">📍</text>
+            <text class="btn-text">导航</text>
+          </button>
+          <button style="width: 50px;" class="action-btn call-btn" bindtap="callStore">
+            <text class="btn-icon">📞</text>
+            <text class="btn-text">电话</text>
+          </button>
+        </view>
+      </view>
+      
+      <!-- 店面特色 -->
+      <view class="store-features">
+        <text class="features-title">店面特色：</text>
+        <view class="features-list">
+          <text 
+            class="feature-tag" 
+            wx:for="{{storeInfo.features}}" 
+            wx:key="index"
+          >
+            {{item}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 包间列表 -->
+  <view class="rooms-section">
+    <view class="section-header">
+      <text class="section-title">包间预订</text>
+      <text class="section-subtitle">选择您心仪的包间</text>
+    </view>
+    
+    <view class="rooms-grid">
+      <view 
+        class="room-card {{!item.available ? 'unavailable' : ''}}"
+        wx:for="{{roomList}}" 
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="viewRoomDetail"
+      >
+        <!-- 包间图片 -->
+        <view class="room-image-container">
+          <image 
+            class="room-image" 
+            src="{{item.image}}" 
+            mode="aspectFill"
+            lazy-load="true"
+          />
+          <!-- 折扣标签 -->
+          <view wx:if="{{item.discount}}" class="discount-tag">
+            {{Math.round((1 - item.discount) * 10)}}折
+          </view>
+          <!-- 不可用遮罩 -->
+          <view wx:if="{{!item.available}}" class="unavailable-mask">
+            <text class="unavailable-text">暂不可用</text>
+          </view>
+        </view>
+        
+        <!-- 包间信息 -->
+        <view class="room-info">
+          <view class="room-header">
+            <text class="room-name">{{item.name}}</text>
+            <text class="room-capacity">{{item.capacity}}</text>
+          </view>
+          
+          <view class="room-features">
+            <text 
+              class="room-feature" 
+              wx:for="{{item.features}}" 
+              wx:for-item="feature"
+              wx:key="index"
+            >
+              {{feature}}
+            </text>
+          </view>
+          
+          <view class="room-footer">
+            <view class="room-price">
+              <text class="price-symbol">¥</text>
+              <text class="price-amount">{{item.currentPrice}}</text>
+              <text class="price-unit">/{{item.unit}}</text>
+              <text wx:if="{{item.discount}}" class="original-price">¥{{item.price}}</text>
+            </view>
+            
+            <button style="margin:0" 
+              class="book-btn {{item.available ? 'available' : 'disabled'}}"
+              data-id="{{item.id}}"
+              bindtap="bookRoom"
+              catchtap="true"
+            >
+              {{item.available ? '立即预订' : '暂不可用'}}
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+  
+</view>

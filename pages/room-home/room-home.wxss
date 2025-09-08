@@ -1,0 +1,390 @@
+/* pages/room-home/room-home.wxss */
+
+.container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* Banner轮播图样式 */
+.banner-section {
+  width: 100%;
+  height: 400rpx;
+  margin-bottom: 20rpx;
+}
+
+.banner-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+}
+
+.banner-title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: white;
+  padding: 40rpx 30rpx 20rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+/* 店面信息样式 */
+.store-section {
+  margin: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.store-card {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.store-header {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.store-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+}
+
+.store-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.store-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.store-rating {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.rating-score {
+  font-size: 28rpx;
+  color: #ff6b35;
+  font-weight: bold;
+  margin-right: 8rpx;
+}
+
+.rating-stars {
+  margin-right: 12rpx;
+}
+
+.star {
+  color: #ffd700;
+  font-size: 24rpx;
+}
+
+.distance {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.store-address {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 4rpx;
+}
+
+.business-hours {
+  font-size: 24rpx;
+  color: #5AAB6E;
+}
+
+.store-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  border: none;
+  width: 80rpx;
+}
+
+.navigation-btn {
+  background-color: #5AAB6E;
+  color: white;
+}
+
+.call-btn {
+  background-color: #ff6b35;
+  color: white;
+}
+
+.btn-icon {
+  font-size: 24rpx;
+  margin-bottom: 4rpx;
+}
+
+.btn-text {
+  font-size: 20rpx;
+}
+
+.store-features {
+  border-top: 1rpx solid #f0f0f0;
+  padding-top: 20rpx;
+}
+
+.features-title {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.features-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.feature-tag {
+  background-color: #f0f8f0;
+  color: #5AAB6E;
+  padding: 6rpx 12rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+/* 包间列表样式 */
+.rooms-section {
+  margin: 20rpx;
+}
+
+.section-header {
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.section-subtitle {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.rooms-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.room-card {
+  background: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.room-card:active {
+  transform: scale(0.98);
+}
+
+.room-card.unavailable {
+  opacity: 0.7;
+}
+
+.room-image-container {
+  position: relative;
+  height: 300rpx;
+}
+
+.room-image {
+  width: 100%;
+  height: 100%;
+}
+
+.discount-tag {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+  background-color: #ff4757;
+  color: white;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: bold;
+}
+
+.unavailable-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.unavailable-text {
+  color: white;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.room-info {
+  padding: 24rpx;
+}
+
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.room-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.room-capacity {
+  font-size: 24rpx;
+  color: #666;
+  background-color: #f8f8f8;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.room-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.room-feature {
+  background-color: #f0f8f0;
+  color: #5AAB6E;
+  padding: 4rpx 10rpx;
+  border-radius: 16rpx;
+  font-size: 20rpx;
+}
+
+.room-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.room-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-symbol {
+  font-size: 24rpx;
+  color: #ff6b35;
+  margin-right: 4rpx;
+}
+
+.price-amount {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ff6b35;
+}
+
+.price-unit {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 4rpx;
+}
+
+.original-price {
+  font-size: 24rpx;
+  color: #999;
+  text-decoration: line-through;
+  margin-left: 12rpx;
+}
+
+.book-btn {
+  padding: 16rpx 32rpx;
+  border-radius: 25rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  border: none;
+  width: 80rpx;
+}
+
+.book-btn.available {
+  background-color: #5AAB6E;
+  color: white;
+}
+
+.book-btn.disabled {
+  background-color: #ddd;
+  color: #999;
+}
+
+/* 加载状态样式 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #f0f0f0;
+  border-top: 4rpx solid #5AAB6E;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 响应式设计 */
+@media (min-width: 750rpx) {
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20rpx;
+  }
+}

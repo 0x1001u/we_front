@@ -1,0 +1,220 @@
+/* pages/user-edit/user-edit.wxss */
+.form-header {
+  text-align: center;
+  padding: 60rpx 0 40rpx;
+}
+
+.form-title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 20rpx;
+}
+
+.form-subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-color-light);
+}
+
+.form-content {
+  padding: 0 20rpx;
+}
+
+.form-group {
+  margin-bottom: 40rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-color);
+  margin-bottom: 16rpx;
+}
+
+.form-label.required::after {
+  content: ' *';
+  color: var(--danger-color);
+}
+
+.form-input {
+  width: 100%;
+  padding: 24rpx 30rpx;
+  border: 2rpx solid var(--border-color);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  background-color: var(--white);
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 6rpx rgba(7, 193, 96, 0.1);
+}
+
+.form-input.error {
+  border-color: var(--danger-color);
+}
+
+.form-input:disabled {
+  background-color: var(--background-color);
+  color: var(--text-color-light);
+  cursor: not-allowed;
+}
+
+.password-input-wrapper {
+  position: relative;
+}
+
+.password-input {
+  padding-right: 80rpx;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 30rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  cursor: pointer;
+  color: var(--text-color-light);
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 24rpx 30rpx;
+  border: 2rpx solid var(--border-color);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  background-color: var(--white);
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  resize: vertical;
+}
+
+.form-textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 6rpx rgba(7, 193, 96, 0.1);
+}
+
+.form-textarea.error {
+  border-color: var(--danger-color);
+}
+
+.error-text {
+  display: block;
+  font-size: 24rpx;
+  color: var(--danger-color);
+  margin-top: 10rpx;
+}
+
+.help-text {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-color-light);
+  margin-top: 10rpx;
+}
+
+.char-count {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-color-light);
+  text-align: right;
+  margin-top: 10rpx;
+}
+
+.switch-wrapper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.switch-label {
+  margin-left: 20rpx;
+  font-size: 28rpx;
+  color: var(--text-color);
+}
+
+.form-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 40rpx 20rpx;
+  margin-top: 60rpx;
+}
+
+.form-actions .btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 44rpx;
+}
+
+.btn {
+  padding: 24rpx 40rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+  color: var(--white);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* 适配开关组件样式 */
+switch {
+  transform: scale(0.8);
+}
+
+switch[checked] .wx-switch-input {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+/* 适配文本域滚动条 */
+.form-textarea::-webkit-scrollbar {
+  width: 8rpx;
+}
+
+.form-textarea::-webkit-scrollbar-track {
+  background: var(--border-color);
+  border-radius: 4rpx;
+}
+
+.form-textarea::-webkit-scrollbar-thumb {
+  background: var(--text-color-light);
+  border-radius: 4rpx;
+}
+
+.form-textarea::-webkit-scrollbar-thumb:hover {
+  background: var(--text-color);
+}

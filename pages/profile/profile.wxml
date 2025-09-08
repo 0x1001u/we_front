@@ -1,0 +1,150 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 用户头像区域 -->
+  <view class="profile-header">
+    <view class="avatar-section">
+      <view class="avatar-upload" bindtap="chooseAvatar">
+        <image 
+          wx:if="{{userInfo.avatar}}" 
+          src="{{userInfo.avatar}}" 
+          class="avatar" 
+          mode="aspectFill"
+        />
+        <view wx:else class="avatar-placeholder">
+          <text>{{userInfo.nickname ? userInfo.nickname.charAt(0) : userInfo.username ? userInfo.username.charAt(0) : 'U'}}</text>
+        </view>
+        <view class="avatar-upload-btn">
+          <text>📷</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="user-info">
+      <text class="username">{{userInfo.nickname || userInfo.username || '用户'}}</text>
+      <text class="user-id">ID: {{userInfo.id}}</text>
+    </view>
+  </view>
+
+  <!-- 用户详细信息 -->
+  <view class="profile-content">
+    <view wx:if="{{!isEditing}}" class="info-section">
+      <view class="info-item">
+        <text class="info-label">用户名</text>
+        <text class="info-value">{{userInfo.username}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">昵称</text>
+        <text class="info-value">{{userInfo.nickname || '未设置'}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">邮箱</text>
+        <text class="info-value">{{userInfo.email || '未设置'}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">手机号</text>
+        <text class="info-value">{{userInfo.phone || '未设置'}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">个人简介</text>
+        <text class="info-value bio">{{userInfo.bio || '这个人很懒，什么都没写~'}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">注册时间</text>
+        <text class="info-value">{{userInfo.created_at}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">最后登录</text>
+        <text class="info-value">{{userInfo.last_login}}</text>
+      </view>
+    </view>
+
+    <!-- 编辑表单 -->
+    <view wx:else class="edit-section">
+      <view class="form-group">
+        <text class="form-label">昵称</text>
+        <input 
+          class="form-input {{formErrors.nickname ? 'error' : ''}}"
+          placeholder="请输入昵称"
+          value="{{editForm.nickname}}"
+          bindinput="onNicknameInput"
+          maxlength="20"
+        />
+        <text wx:if="{{formErrors.nickname}}" class="error-text">{{formErrors.nickname}}</text>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">邮箱</text>
+        <input 
+          class="form-input {{formErrors.email ? 'error' : ''}}"
+          placeholder="请输入邮箱地址"
+          value="{{editForm.email}}"
+          bindinput="onEmailInput"
+          maxlength="50"
+        />
+        <text wx:if="{{formErrors.email}}" class="error-text">{{formErrors.email}}</text>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">手机号</text>
+        <input 
+          class="form-input {{formErrors.phone ? 'error' : ''}}"
+          placeholder="请输入手机号码"
+          value="{{editForm.phone}}"
+          bindinput="onPhoneInput"
+          maxlength="11"
+          type="number"
+        />
+        <text wx:if="{{formErrors.phone}}" class="error-text">{{formErrors.phone}}</text>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">个人简介</text>
+        <textarea 
+          class="form-textarea {{formErrors.bio ? 'error' : ''}}"
+          placeholder="介绍一下你自己吧..."
+          value="{{editForm.bio}}"
+          bindinput="onBioInput"
+          maxlength="200"
+        ></textarea>
+        <text wx:if="{{formErrors.bio}}" class="error-text">{{formErrors.bio}}</text>
+        <text class="char-count">{{editForm.bio.length}}/200</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-section">
+      <view wx:if="{{!isEditing}}" class="action-buttons">
+        <button class="btn btn-primary btn-block" bindtap="toggleEdit">
+          编辑资料
+        </button>
+        <button class="btn btn-danger btn-block" bindtap="logout">
+          退出登录
+        </button>
+      </view>
+      
+      <view wx:else class="edit-buttons">
+        <button 
+          class="btn btn-secondary" 
+          bindtap="cancelEdit"
+          disabled="{{loading}}"
+        >
+          取消
+        </button>
+        <button 
+          class="btn btn-primary" 
+          bindtap="saveProfile"
+          disabled="{{loading}}"
+        >
+          <text wx:if="{{loading}}">保存中...</text>
+          <text wx:else>保存</text>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>
